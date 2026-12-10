@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Material Hub</title>
+<style>
+:root{--b:#315fce;--n:#14264b;--bg:#f6f8fc;--muted:#68758c;--line:#e3e9f2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:#202b40}
+header{background:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;gap:10px}
+.brand{font-weight:800;color:var(--n);font-size:19px}.logo{display:inline-grid;place-items:center;background:var(--b);color:white;border-radius:10px;width:38px;height:38px;margin-right:8px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}.blue{background:var(--b);color:white}.soft{background:#edf3ff;color:var(--b)}
+.hero{background:linear-gradient(120deg,#14264b,#315fce);color:white;padding:45px 5%}.hero h1{font-size:clamp(30px,5vw,48px);margin:12px 0}.hero p{line-height:1.6;color:#e2eaff}
+.search{display:flex;background:white;padding:6px;border-radius:12px;max-width:650px}.search input{flex:1;min-width:0;border:0;padding:12px;font-size:15px;outline:0}
+main{max-width:1100px;margin:auto;padding:28px 18px 60px}.filters,.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.filters select,input,.formgrid select,.formgrid input{padding:12px;border:1px solid var(--line);border-radius:9px;background:white;width:100%;font:inherit}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px}
+.card h3{color:var(--n)}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;background:#edf3ff;color:var(--b);border-radius:20px;padding:5px 9px;font-size:12px;font-weight:800}
+.panel{margin-top:30px}.notice{background:#fff8e8;border:1px solid #f0dfb8;padding:12px;border-radius:9px;font-size:13px;line-height:1.5;margin:12px 0}
+.hidden{display:none!important}.formgrid{grid-template-columns:repeat(2,1fr)}.wide{grid-column:1/-1}.empty{grid-column:1/-1;background:white;padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+footer{background:#102347;color:#d9e3fb;padding:22px 5%;font-size:13px}.status{font-size:13px;margin:10px 0;line-height:1.5}.ok{color:#18794e}.err{color:#b42318}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.cards,.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}header{padding:10px 3%}.brand{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo">S</span>Study Material Hub</div><div><button onclick="language()" class="soft" id="lang">English</button> <button class="soft" onclick="showAdmin()" id="adminBtn">Admin Login</button></div></header>
+<section class="hero"><div style="max-width:1100px;margin:auto"><div style="letter-spacing:.12em;font-size:12px;font-weight:800">LEARN • PREPARE • SUCCEED</div><h1 id="hero">हर विद्यार्थी के लिए पढ़ाई का सही साथी</h1><p id="desc">यूनिवर्सिटी और कॉलेज के नोट्स, प्रश्नपत्र, असाइनमेंट और परीक्षा की तैयारी — एक ही जगह।</p><div class="search"><input id="q" placeholder="विषय, कोर्स, यूनिवर्सिटी या नोट्स खोजें..." oninput="render()"><button class="blue" onclick="render()" id="searchBtn">खोजें</button></div></div></section>
+<main>
+<h2 id="heading" style="color:#14264b">स्टडी मटेरियल</h2><div class="muted" id="sub">अपनी यूनिवर्सिटी, कोर्स और सेमेस्टर चुनें।</div>
+<div class="filters">
+<select id="uni" onchange="render()"><option value="">सभी यूनिवर्सिटी</option><option>Chaudhary Devi Lal University (CDLU)</option><option>Kurukshetra University (KUK)</option><option>Maharshi Dayanand University (MDU)</option><option>Other</option></select>
+<select id="course" onchange="render()"><option value="">सभी कोर्स</option><option>BA</option><option>BCom</option><option>BSc</option><option>MA</option><option>MAJMC</option><option>BCA</option><option>MCA</option><option>Other</option></select>
+<select id="sem" onchange="render()"><option value="">सभी सेमेस्टर</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+<select id="type" onchange="render()"><option value="">सभी प्रकार</option><option>Notes</option><option>Question Paper</option><option>Assignment</option><option>Practice</option></select></div>
+<div class="cards" id="cards"><div class="empty">मटेरियल लोड हो रहा है...</div></div>
+<section class="panel"><h2>एडमिन पैनल</h2><div class="muted">केवल अधिकृत Admin सामग्री अपलोड कर सकता है।</div><div id="adminStatus" class="status">Admin सामग्री जोड़ने के लिए ऊपर Admin Login दबाएँ।</div>
+<div id="loginBox" class="hidden"><h3>Admin Login</h3><form id="loginForm" class="formgrid"><input class="wide" id="email" type="email" required autocomplete="username" placeholder="Admin Email"><input class="wide" id="password" type="password" required autocomplete="current-password" placeholder="Password"><button class="blue wide" type="submit">Login</button></form><button class="soft" onclick="hideAdmin()">बंद करें</button></div>
+<div id="uploadBox" class="hidden"><h3>नया Study Material अपलोड करें</h3><form id="uploadForm" class="formgrid">
+<input class="wide" id="title" required maxlength="180" placeholder="मटेरियल का नाम / Material title">
+<select id="auni"><option>Chaudhary Devi Lal University (CDLU)</option><option>Kurukshetra University (KUK)</option><option>Maharshi Dayanand University (MDU)</option><option>Other</option></select>
+<select id="acourse"><option>MAJMC</option><option>BA</option><option>BCom</option><option>BSc</option><option>MA</option><option>BCA</option><option>MCA</option><option>Other</option></select>
+<select id="asem"><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option><option value="5">Semester 5</option><option value="6">Semester 6</option><option value="7">Semester 7</option><option value="8">Semester 8</option></select>
+<select id="atype"><option>Notes</option><option>Question Paper</option><option>Assignment</option><option>Practice</option></select>
+<input id="subject" placeholder="विषय / Subject"><input class="wide" id="pdf" type="file" accept="application/pdf,.pdf" required>
+<button class="blue wide" type="submit" id="uploadBtn">PDF अपलोड करें</button></form><button class="soft" onclick="logout()">Logout</button></div>
+<div id="message" class="status" role="status"></div><div class="notice">विद्यार्थी प्रकाशित सामग्री देख सकते हैं। Admin को अपने Supabase खाते से लॉगिन करना होगा। वेबसाइट में कोई service_role या secret key नहीं रखी गई है।</div></section></main>
+<footer>© <span id="year"></span> Study Material Hub · Learn • Prepare • Succeed</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://pdiziwelgfcmwqrvefri.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_LVRNd2ao69zqaSuPEwjpvw_2fcMBjE0";
+const BUCKET="study-materials";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let items=[],en=false,currentSession=null;
+function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setMessage(msg,kind=""){const el=document.getElementById("message");el.textContent=msg;el.className="status "+kind;}
+function showAdmin(){if(currentSession){document.getElementById("uploadBox").classList.remove("hidden");document.getElementById("loginBox").classList.add("hidden");}else document.getElementById("loginBox").classList.remove("hidden");document.getElementById("adminStatus").textContent=currentSession?"Admin लॉगिन है। अब PDF अपलोड कर सकते हैं।":"Admin Email और Password से लॉगिन करें।";}
+function hideAdmin(){document.getElementById("loginBox").classList.add("hidden");}
+function updateAuthUI(){const logged=!!currentSession;document.getElementById("adminBtn").textContent=logged?"Admin Panel":"Admin Login";document.getElementById("adminStatus").textContent=logged?"Admin लॉगिन है। PDF अपलोड कर सकते हैं।":"Admin सामग्री जोड़ने के लिए ऊपर Admin Login दबाएँ।";document.getElementById("uploadBox").classList.toggle("hidden",!logged);if(!logged)document.getElementById("loginBox").classList.add("hidden");}
+async function loadMaterials(){const {data,error}=await db.from("materials").select("*").order("created_at",{ascending:false});if(error){document.getElementById("cards").innerHTML='<div class="empty">मटेरियल लोड नहीं हो पाया। कृपया बाद में प्रयास करें।</div>';setMessage("Database error: "+error.message,"err");return;}items=data||[];render();}
+function render(){const q=document.getElementById("q").value.toLowerCase(),u=document.getElementById("uni").value,c=document.getElementById("course").value,s=document.getElementById("sem").value,t=document.getElementById("type").value;const filtered=items.filter(x=>(!q||[x.title,x.university,x.course,x.subject,x.material_type].join(" ").toLowerCase().includes(q))&&(!u||x.university===u)&&(!c||x.course===c)&&(!s||String(x.semester)===s)&&(!t||x.material_type===t));document.getElementById("cards").innerHTML=filtered.length?filtered.map(x=>`<article class="card"><span class="tag">${esc(x.material_type)}</span><h3>${esc(x.title)}</h3><p class="muted">${esc(x.subject||"")} · ${esc(x.university||"")}</p><div class="muted">${esc(x.course||"")} · Semester ${esc(x.semester||"")}</div><p><button class="blue" onclick="openPdf('${esc(x.file_url||"")}')">PDF खोलें / Download</button></p></article>`).join(""):'<div class="empty">अभी इस फ़िल्टर में कोई सामग्री नहीं मिली।</div>';}
+async function openPdf(path){if(!path){setMessage("इस सामग्री की PDF उपलब्ध नहीं है।","err");return;}const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);if(error){setMessage("PDF नहीं खुली: "+error.message,"err");return;}window.open(data.signedUrl,"_blank","noopener");}
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();setMessage("लॉगिन हो रहा है...");const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error){setMessage("लॉगिन नहीं हुआ: "+error.message,"err");return;}currentSession=data.session;updateAuthUI();setMessage("Admin Login सफल हुआ।","ok");document.getElementById("password").value="";});
+document.getElementById("uploadForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentSession){setMessage("पहले Admin Login करें।","err");return;}const file=document.getElementById("pdf").files[0];if(!file){setMessage("कृपया PDF फाइल चुनें।","err");return;}if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){setMessage("केवल PDF फाइल अपलोड करें।","err");return;}if(file.size>20*1024*1024){setMessage("PDF 20 MB से छोटी होनी चाहिए।","err");return;}const btn=document.getElementById("uploadBtn");btn.disabled=true;btn.textContent="अपलोड हो रहा है...";const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=currentSession.user.id+"/"+Date.now()+"-"+safeName;const {error:storageError}=await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});if(storageError){setMessage("PDF upload नहीं हुई: "+storageError.message,"err");btn.disabled=false;btn.textContent="PDF अपलोड करें";return;}const record={title:document.getElementById("title").value.trim(),university:document.getElementById("auni").value,course:document.getElementById("acourse").value,semester:document.getElementById("asem").value,material_type:document.getElementById("atype").value,subject:document.getElementById("subject").value.trim(),file_url:path};const {error:insertError}=await db.from("materials").insert(record);if(insertError){setMessage("PDF Storage में चली गई, लेकिन सूची में नहीं जुड़ी: "+insertError.message,"err");btn.disabled=false;btn.textContent="PDF अपलोड करें";return;}e.target.reset();setMessage("PDF सफलतापूर्वक अपलोड हो गई और विद्यार्थियों को दिखाई देगी।","ok");await loadMaterials();btn.disabled=false;btn.textContent="PDF अपलोड करें";});
+async function logout(){await db.auth.signOut();currentSession=null;updateAuthUI();setMessage("Logout हो गया।","ok");}
+function language(){en=!en;document.getElementById("lang").textContent=en?"हिंदी":"English";document.getElementById("hero").textContent=en?"Your study companion for every student":"हर विद्यार्थी के लिए पढ़ाई का सही साथी";document.getElementById("desc").textContent=en?"University and college notes, question papers, assignments and exam preparation — all in one place.":"यूनिवर्सिटी और कॉलेज के नोट्स, प्रश्नपत्र, असाइनमेंट और परीक्षा की तैयारी — एक ही जगह।";document.getElementById("heading").textContent=en?"Study Materials":"स्टडी मटेरियल";document.getElementById("sub").textContent=en?"Choose your university, course and semester.":"अपनी यूनिवर्सिटी, कोर्स और सेमेस्टर चुनें।";document.getElementById("searchBtn").textContent=en?"Search":"खोजें";render();}
+document.getElementById("year").textContent=new Date().getFullYear();
+db.auth.getSession().then(({data})=>{currentSession=data.session;updateAuthUI();});
+db.auth.onAuthStateChange((_event,session)=>{currentSession=session;updateAuthUI();});
+loadMaterials();
+</script></body></html>
